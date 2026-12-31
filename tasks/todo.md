@@ -56,3 +56,57 @@ Assumptions: weeks start on Sunday; events are single-day; data stays in this br
 - Events are unencrypted in this browser, so avoid sensitive details. Clearing browser data deletes them.
 - If saved data is corrupt, unreadable events are skipped with a notice, and the next save removes them for good.
 - Events are single-day, with no recurring events or reminders.
+
+---
+
+# Redesign: week view to match the reference image
+
+Status: approved and complete. Same three files, still no dependencies. Saved events keep their current format, so existing events carry over.
+
+## Checklist
+
+- [x] **10. Page layout and colours**
+  - Pale blue-grey page, white rounded calendar panel, blue accent, left sidebar
+  - Top bar has a menu button, calendar icon and name, Today, Previous, Next, the date range and a Week/Month switch
+  - The menu button shows and hides the sidebar
+- [x] **11. Week view** (the default on larger screens)
+  - Seven day columns, with weekday and date above; today is a blue circle
+  - Hour lines and labels, with the time zone (such as GMT+5:45) in the corner
+  - The heading reads "Dec 2026 – Jan 2027" when a week spans two months
+  - Opens scrolled to around the current time; a red line marks the time now and keeps moving
+- [x] **12. Events in the week view**
+  - Events without a time sit in the all-day row; timed events sit at their hour, sized by length
+  - Events with no end time are drawn as one hour; overlapping events sit side by side
+  - Clicking an empty slot opens the form with that date and hour; clicking an event edits it
+- [x] **13. Sidebar**
+  - "Create" button opens the add-event form
+  - Mini month with its own arrows; clicking a date goes to that week or month
+- [x] **14. Month view restyled to match**
+  - Everything it does today still works; Previous, Next and Today follow the view being shown
+- [x] **15. Small screens and keyboard**
+  - No sideways page scrolling at 360px, 768px or 1280px; phones start in month view with the sidebar closed
+  - Every action works by keyboard with visible focus
+- [x] **16. Security check, browser tests and review**
+  - Event text is still added only as text, and the Content Security Policy is not loosened
+  - Earlier checks are rerun, new ones are added, and the README and review are updated
+
+## Left out unless requested
+
+These would be buttons that do nothing in this app: Search, Help, Settings, Tasks, Upgrade, the apps menu, profile photo, Search for people, Booking pages and the right-hand icon strip. The calendar lists (My calendars, Birthdays, Holidays in Nepal) are also left out, because the app has only one calendar. The Google logo is replaced by a simple icon of our own.
+
+## Redesign review
+
+**Built:** a week view with an all-day row, hourly grid and current-time line; a sidebar with Create and a mini month; a new top bar with a Week/Month switch; and a restyled month view. The form, validation rules and saved event format are unchanged.
+
+**Tested:** 76 checks passed in headless Chrome on the real `index.html`: the earlier checks, adapted to the new layout, plus new ones for the week view, sidebar, keyboard use and both views at 360px, 768px and 1280px. Other browsers, real phones and screen readers were not tested.
+
+**Fixed along the way**
+- After switching views, keyboard focus could land in the hidden view. The hidden view is now emptied.
+- One busy day made every month row taller. Now only that week grows.
+
+**Security:** the Content Security Policy is unchanged, event text is still only added as plain text, and there are no secrets, network requests or third-party code.
+
+**Good to know**
+- By keyboard, choose a date to add an event and type its time; clicking an hour slot needs a mouse or touch.
+- With the sidebar closed, Create floats in the bottom-right corner and can cover part of the calendar until you scroll.
+- In narrow columns, overlapping events show only part of their titles; open one to read it in full.
