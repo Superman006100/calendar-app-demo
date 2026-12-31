@@ -110,3 +110,52 @@ These would be buttons that do nothing in this app: Search, Help, Settings, Task
 - By keyboard, choose a date to add an event and type its time; clicking an hour slot needs a mouse or touch.
 - With the sidebar closed, Create floats in the bottom-right corner and can cover part of the calendar until you scroll.
 - In narrow columns, overlapping events show only part of their titles; open one to read it in full.
+
+---
+
+# Deploy to Netlify
+
+Status: approved, in progress. No app code changes. The site will be public to anyone with the link; each visitor's events stay in their own browser.
+
+## Checklist
+
+- [x] **17. Add `netlify.toml` and `.gitignore`**
+  - Only `index.html`, `app.js` and `styles.css` are published (copied to `dist/`), not `tasks/`, `.claude/` or the README
+  - Security headers stop other sites from framing the app and browsers from guessing file types
+  - `dist/` and `.netlify/` are ignored by git
+- [ ] **18. Sign in to Netlify**
+  - Run the Netlify CLI through `npx`, with no permanent install; the user approves the sign-in in their browser
+- [ ] **19. Create the site and deploy a preview**
+  - The preview loads, and adding an event and reloading works
+- [ ] **20. Deploy to production and check the live site**
+  - The three files and the security headers are served; `tasks/todo.md` and `README.md` return 404
+- [ ] **21. Security check and review section**
+  - No secrets or tokens are in the published files or the repository
+
+---
+
+# Move the styling to Tailwind CSS
+
+Status: waiting for approval. Based on the current Tailwind docs (read through Context7) and the latest release, 4.3.5. The app keeps its current look and behaviour; only how it is styled changes.
+
+Approach: the Tailwind CLI turns `src/input.css` into `styles.css`. The generated `styles.css` is committed, so opening `index.html` still works without installing anything, and the Netlify setup stays as it is. The browser (CDN) version of Tailwind is not used, because it would mean loosening the Content Security Policy.
+
+## Checklist
+
+- [ ] **22. Set up Tailwind**
+  - `tailwindcss` and `@tailwindcss/cli` 4.3.5 are dev dependencies, with `npm run build` and `npm run dev` scripts
+  - `node_modules/` is ignored by git; the lockfile is committed
+- [ ] **23. Create `src/input.css`**
+  - Current colours become `@theme` variables, giving classes such as `bg-accent`
+  - Only `index.html` and `app.js` are scanned for classes
+  - Custom CSS is kept only where utilities would be unclear, such as the hour lines and shared button styles
+- [ ] **24. Move `index.html` to utility classes** (top bar, sidebar, form)
+  - Ids and accessibility labels are unchanged; the form stays centred, as Tailwind removes the default dialog margin
+- [ ] **25. Move `app.js` to utility classes** (week view, month view, mini month, events)
+  - Only class names change; names the code uses to find elements, such as `event` and `day`, stay
+- [ ] **26. Compare before and after in the browser**
+  - Week view, month view and the form look the same at 360px, 768px and 1280px, with no sideways page scrolling
+  - Adding, editing and deleting events, the sidebar and visible keyboard focus still work
+- [ ] **27. Security check, README and review**
+  - The Content Security Policy is unchanged, `npm audit` is checked, and no secrets or third-party scripts reach the browser
+  - The README explains the build step
