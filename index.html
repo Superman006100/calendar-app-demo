@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 id="month-title" aria-live="polite"></h1>
+    <nav aria-label="Month">
+      <button type="button" id="prev" aria-label="Previous month">&lsaquo;</button>
+      <button type="button" id="today">Today</button>
+      <button type="button" id="next" aria-label="Next month">&rsaquo;</button>
+    </nav>
+    <button type="button" id="add" class="primary">Add event</button>
+  </header>
+
+  <main>
+    <p id="status" role="status"></p>
+    <div class="weekdays" aria-hidden="true">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div id="grid"></div>
+  </main>
+
+  <dialog id="event-dialog" aria-labelledby="dialog-title">
+    <form id="event-form" novalidate>
+      <h2 id="dialog-title"></h2>
+
+      <label for="title">Title</label>
+      <input id="title" type="text" maxlength="100" autocomplete="off" aria-describedby="form-error">
+
+      <label for="date">Date</label>
+      <input id="date" type="date" min="1900-01-01" max="2100-12-31" aria-describedby="form-error">
+
+      <div class="times">
+        <div>
+          <label for="start">Start (optional)</label>
+          <input id="start" type="time" aria-describedby="form-error">
+        </div>
+        <div>
+          <label for="end">End (optional)</label>
+          <input id="end" type="time" aria-describedby="form-error">
+        </div>
+      </div>
+
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" rows="3" maxlength="500" aria-describedby="form-error"></textarea>
+
+      <p id="form-error" role="alert"></p>
+
+      <div class="actions">
+        <button type="button" id="delete" hidden>Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
