@@ -1,0 +1,12 @@
+# Publish only the app's own files, not the notes or README.
+[build]
+  command = "mkdir -p dist && cp index.html app.js styles.css dist/"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
